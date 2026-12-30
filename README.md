@@ -1,6 +1,6 @@
 # ChestXray-Atlas
 
-**Hierarchy-Aware Chest X-ray Lung Disease Classification with Hybrid CNNs and Grad-CAM Localization**
+**Hierarchy-Aware Chest X-ray Lung Disease Classification with a Hybrid CNN-Transformer and Grad-CAM Localization**
 
 Multi-label classification of 9 thoracic diseases (+ No Finding) on NIH ChestX-ray14 and PadChest, with Grad-CAM heatmaps showing where the model looked.
 
@@ -14,7 +14,7 @@ Macro AUC on the test set. Only Fold 1 of 5 was trained.
 
 | Model | Data | Test AUC | Notebook |
 |---|---|---|---|
-| **Hybrid CNN** (EfficientNetB0) | NIH + PadChest | **0.885** | [hybrid_effnet](CustomModel/hybrid_effnet.ipynb) |
+| **Hybrid CNN-Transformer** (EfficientNetB0 + CaiT) | NIH + PadChest | **0.885** | [hybrid_effnet](CustomModel/hybrid_effnet.ipynb) |
 | DOLG + CBAM (EfficientNet) | NIH + PadChest | 0.881 | [DOLG-CBAM](CustomModel/DOLG-CBAM.ipynb) |
 | ResNet18 (used for Grad-CAM) | PadChest | 0.867 | [PCv4_resnet18_GradCAM](GradCam/PCv4_resnet18_GradCAM.ipynb) |
 | EfficientNetB0 baseline | NIH | 0.833 | [effnetb0](BaseModel/effnetb0.ipynb) |
@@ -92,21 +92,21 @@ Train 47,775 (80%) / test 11,944 (20%).
 
 ### Preprocessing
 
-![Data preprocessing pipeline](https://github.com/user-attachments/assets/74a35f27-d249-4587-aca6-023dec5ca3ef)
+![Preprocessing: resize, CLAHE, lung and heart mask, crop](assets/preprocessing.png)
 
 ### Augmentation
 
-![Data augmentation examples](https://github.com/user-attachments/assets/db88dfaa-f803-4640-ba7e-bc8d8590ac38)
+![Augmentation: horizontal flip, rotate, CutMix](assets/augmentation.png)
 
-### Hybrid CNN
+### Hybrid CNN-Transformer
 
-![Hybrid CNN architecture](https://github.com/user-attachments/assets/97a77cdb-ac41-4e5f-aee1-dfc3b5888786)
+![Hybrid model: CaiT and EfficientNetB0 branches concatenated](assets/hybrid_model.png)
 
 ### Disease hierarchy
 
-![Hierarchical structure of lung diseases](https://github.com/user-attachments/assets/e6d867c7-4b8c-4d25-87a1-fd6ef0153b14)
+![Disease hierarchy: 4 parent classes and 8 child labels](assets/disease_hierarchy.png)
 
-![Hierarchical classification model architecture](https://github.com/user-attachments/assets/e0d5f679-8bd8-4ce2-bdde-0f034cf6b952)
+![Hierarchical classifier: parent probability times child probability](assets/hierarchical_classifier.png)
 
 <details>
 <summary>More hierarchy diagrams</summary>
